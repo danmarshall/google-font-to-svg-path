@@ -22,7 +22,16 @@ You can now create SVG paths for multiple lines of text:
 - **Kerning**: Apply font kerning
 - **Fill**: Fill the paths with color
 - **Separate Characters**: Assign each character to a separate layer
+- **Relative SVG coordinates**: Move a path by editing just its first `M` point
 - Other styling options: bezier accuracy, fill color, stroke, etc.
+
+### Moving text in another SVG
+
+Enable **relative SVG coordinates** under **Options** before copying or downloading the SVG.
+For example, `M10 20l5 0l0 8z` can be moved by changing `M10 20` to `M40 50`.
+All contours of that path move together, including the holes in letters.
+With **Separate Characters**, each path has its own starting point.
+The option is off by default and does not affect DXF output.
 
 ## Fontezzi — the new home for this tool
 

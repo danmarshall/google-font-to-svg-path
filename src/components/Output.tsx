@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { toRelativePaths } from '../lib/relativePaths.mts';
 
 interface OutputProps {
   state: any;
 }
 
 export default function Output({ state }: OutputProps) {
-  const { svgOutput, dxfOutput, errorMessage, text } = state;
+  const { svgOutput: originalSvg, relativePaths, dxfOutput, errorMessage, text } = state;
+  // Reuse the current SVG so toggling coordinates doesn't reload the font.
+  const svgOutput = useMemo(
+    () => relativePaths ? toRelativePaths(originalSvg) : originalSvg,
+    [originalSvg, relativePaths]
+  );
   const [copyButtonText, setCopyButtonText] = useState('copy to clipboard');
 
   const copyToClipboard = () => {

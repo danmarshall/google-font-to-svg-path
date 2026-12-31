@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "start": "astro dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --experimental-strip-types --test test/relativePaths.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -34,7 +34,8 @@
     "makerjs": "^0.19.2",
     "opentype.js": "^0.7.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "svgpath": "^2.6.0"
   },
   "devDependencies": {
     "http-server": "^14.1.1",
