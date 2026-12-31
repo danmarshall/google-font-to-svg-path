@@ -12,6 +12,7 @@ export interface AppState {
   kerning: boolean;
   filled: boolean;
   separate: boolean;
+  relativePaths: boolean;
   bezierAccuracy: string;
   dxfUnits: string;
   fill: string;
@@ -36,6 +37,7 @@ export const defaultState: AppState = {
   kerning: true,
   filled: false,
   separate: false,
+  relativePaths: false,
   bezierAccuracy: '',
   dxfUnits: '',
   fill: '#000000',
